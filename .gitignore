@@ -1,0 +1,17 @@
+﻿# .NET derleme çıktıları
+bin/
+obj/
+
+# IDE ve sistem dosyaları
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Test ve arşiv artıkları
+TestResults/
+*.zip
+*.pdf

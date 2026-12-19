@@ -1,0 +1,66 @@
+﻿classDiagram
+    direction TB
+
+    class SimplexStatus {
+        <<enumeration>>
+        Optimal
+        Unbounded
+        MaxIterationsExceeded
+    }
+
+    class LinearProgram {
+        -double[] _objectiveCoefficients
+        -double[,] _constraintMatrix
+        -double[] _rightHandSide
+        +int VariableCount
+        +int ConstraintCount
+        +LinearProgram(double[] objectiveCoefficients, double[,] constraintMatrix, double[] rightHandSide)
+        +GetObjectiveCoefficient(int j) double
+        +GetConstraintCoefficient(int i, int j) double
+        +GetRightHandSide(int i) double
+    }
+
+    class SimplexResult {
+        +SimplexStatus Status
+        +double OptimalValue
+        +IReadOnlyList~double~ DecisionVariables
+        +IReadOnlyList~double~ SlackVariables
+        +int Iterations
+        +string Message
+        +SimplexResult(SimplexStatus status, double optimalValue, double[] decisionVariables, double[] slackVariables, int iterations, string message)
+    }
+
+    class SimplexSolver {
+        -double Epsilon
+        -int _maxIterations
+        +SimplexSolver(int maxIterations)
+        +Solve(LinearProgram problem) SimplexResult
+        -BuildOptimalResult(double[,] tableau, int[] basis, int n, int m, int iterations) SimplexResult
+        -CleanZero(double value) double
+    }
+
+    class ProblemReader {
+        +ReadFromFile(string filePath) LinearProgram
+        +Parse(string content) LinearProgram
+        +ReadFromConsole() LinearProgram
+        -ParseDoubleRow(string line, int expectedCount, string label) double[]
+    }
+
+    class ResultWriter {
+        +FormatResult(SimplexResult result) string
+        +WriteToConsole(SimplexResult result) void
+        +WriteToFile(SimplexResult result, string filePath) void
+    }
+
+    class Program {
+        +Main(string[] args)$ void
+    }
+
+    Program ..> ProblemReader : uses
+    Program ..> SimplexSolver : uses
+    Program ..> ResultWriter : uses
+    ProblemReader ..> LinearProgram : creates
+    SimplexSolver ..> LinearProgram : solves
+    SimplexSolver ..> SimplexResult : returns
+    ResultWriter ..> SimplexResult : formats & writes
+    SimplexResult --> SimplexStatus : has

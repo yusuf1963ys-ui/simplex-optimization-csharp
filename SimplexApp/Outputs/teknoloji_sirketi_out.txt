@@ -1,0 +1,16 @@
+﻿=== SIMPLEX ÇÖZÜM SONUCU ===
+Durum      : Optimal
+Mesaj      : Optimal çözüm başarıyla bulundu.
+İterasyon  : 2
+Optimal Z* : 260.0000
+Karar Değişkenleri:
+  x1 = 11.6667
+  x2 = 0.0000
+  x3 = 16.6667
+  x4 = 0.0000
+  x5 = 0.0000
+Slack Değişkenleri:
+  s1 = 0.0000
+  s2 = 0.0000
+  s3 = 6.6667
+  s4 = 10.0000

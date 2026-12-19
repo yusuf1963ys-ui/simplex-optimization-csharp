@@ -1,0 +1,4 @@
+﻿=== SIMPLEX ÇÖZÜM SONUCU ===
+Durum      : Unbounded
+Mesaj      : Unbounded: Amaç fonksiyonu sınırsız olarak büyümektedir (pivot sütununda pozitif eleman yok).
+İterasyon  : 0

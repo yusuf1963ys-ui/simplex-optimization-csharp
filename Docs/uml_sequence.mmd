@@ -1,0 +1,43 @@
+﻿sequenceDiagram
+    autonumber
+    actor User
+    participant Program
+    participant ProblemReader
+    participant LinearProgram
+    participant SimplexSolver
+    participant SimplexResult
+    participant ResultWriter
+
+    User->>Program: dotnet run --project .\SimplexApp -- input.txt output.txt
+    Program->>ProblemReader: ReadFromFile("input.txt")
+    ProblemReader->>ProblemReader: Parse(content) [InvariantCulture]
+    ProblemReader->>LinearProgram: new LinearProgram(c, A, b)
+    LinearProgram-->>ProblemReader: problem
+    ProblemReader-->>Program: problem
+
+    Program->>SimplexSolver: Solve(problem)
+    Note over SimplexSolver: Step 1: Build initial Simplex tableau & basis
+    loop while iterations < maxIterations
+        Note over SimplexSolver: Step 2: Check optimality (Z-row >= -1e-9)
+        alt All Z-row coefficients >= -1e-9
+            SimplexSolver->>SimplexResult: new SimplexResult(Optimal, Z*, x, s, iterations)
+            SimplexResult-->>SimplexSolver: result
+        else Not optimal
+            Note over SimplexSolver: Step 3: Select entering variable (pivotCol)
+            Note over SimplexSolver: Step 4: Minimum ratio test (> 1e-9) & unbounded check
+            alt No positive entry in pivotCol
+                SimplexSolver->>SimplexResult: new SimplexResult(Unbounded, +Inf, ...)
+                SimplexResult-->>SimplexSolver: result
+            else Valid pivotRow found
+                Note over SimplexSolver: Step 5: Gauss-Jordan pivot operation
+                Note over SimplexSolver: Step 6: Update basis & increment iterations
+            end
+        end
+    end
+    SimplexSolver-->>Program: result
+
+    Program->>ResultWriter: WriteToConsole(result)
+    ResultWriter-->>User: Display formatted solution
+    opt outputPath provided
+        Program->>ResultWriter: WriteToFile(result, outputPath)
+    end
